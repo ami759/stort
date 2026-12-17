@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMIR STORE | امیر استور - مارکت‌پلیس و فروشگاه اینترنتی جامع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              cyan: '#06B6D4',
+              coral: '#F43F5E',
+              slate: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div id="top-banner" class="bg-gradient-to-l from-slate-900 via-cyan-950 to-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <span id="top-banner-text">🎉 جشنواره فروش ویژه AMIR STORE | ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان — کد تخفیف: AMIR1404</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="switchView('store')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-900 to-cyan-600 flex items-center justify-center text-white font-black text-xl shadow">A</div>
+        <div>
+          <div class="font-black text-lg tracking-tight text-slate-900 leading-none">AMIR STORE</div>
+          <div class="text-[11px] text-cyan-600 font-bold mt-0.5">امیر استور | خرید هوشمند</div>
+        </div>
+      </a>
+
+      <!-- Smart Live Search -->
+      <div class="relative flex-1 max-w-2xl">
+        <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="جست‌وجو در میان هزاران کالا، برند یا دسته‌بندی در امیر استور..." class="w-full bg-slate-100 focus:bg-white border border-transparent focus:border-cyan-500 rounded-xl py-2.5 px-4 text-sm outline-none transition" />
+        <div id="search-results" class="hidden absolute top-full right-0 left-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="switchView('admin')" id="btn-toggle-admin" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span>پنل مدیریت</span>
+        </button>
+        <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-cyan-50 text-slate-800 transition">
+          <span>🛒</span>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <main id="store-view" class="max-w-7xl mx-auto px-4 py-6 space-y-10">
+
+    <!-- Hero Banner -->
+    <section class="relative rounded-3xl overflow-hidden bg-gradient-to-l from-slate-900 via-slate-800 to-cyan-900 text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-lg">
+      <div class="space-y-4 max-w-xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-500/30">فروش ویژه تکنولوژی و لوازم دیجیتال</span>
+        <h1 id="hero-title" class="text-2xl sm:text-4xl font-black leading-tight">تجربه خرید سریع، مطمئن و مدرن در امیر استور</h1>
+        <p id="hero-subtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed">تضمین اصالت کالا، ارسال سریع سراسری و پشتیبانی ۲۴ ساعته برای تمام دسته‌بندی‌های مورد نیاز شما.</p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#products-section" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">مشاهده محصولات</a>
+          <button onclick="switchView('admin')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">افزودن کالا در پنل ادمین</button>
+        </div>
+      </div>
+      <div class="w-full md:w-80 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center space-y-2">
+        <div class="text-xs text-cyan-300 font-bold">پیشنهاد شگفت‌انگیز امروز</div>
+        <div id="countdown" class="text-2xl font-black tracking-widest text-rose-400 dir-ltr">04:59:59</div>
+        <div class="text-xs text-slate-300">تخفیف‌های محدود روزانه AMIR STORE</div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">دسته‌بندی‌های محبوب</h2>
+        <button onclick="filterCategory('ALL')" class="text-xs font-bold text-cyan-600 hover:underline">نمایش همه</button>
+      </div>
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3"></div>
+    </section>
+
+    <!-- Products & Filters -->
+    <section id="products-section" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">ویترین محصولات امیر استور</h2>
+          <p class="text-xs text-slate-500 mt-0.5">قیمت‌ها به تومان و به‌روز هستند</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sort-select" onchange="renderProducts()" class="bg-slate-100 text-xs font-bold rounded-xl px-3 py-2 outline-none">
+            <option value="newest">جدیدترین‌ها</option>
+            <option value="cheapest">ارزان‌ترین</option>
+            <option value="expensive">گران‌ترین</option>
+            <option value="discount">بیشترین تخفیف</option>
+          </select>
+          <label class="flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer">
+            <input type="checkbox" id="only-available" onchange="renderProducts()" class="accent-cyan-600" />
+            <span>فقط کالاهای موجود</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="admin-view" class="hidden max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 text-white p-6 rounded-3xl">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black">پنل مدیریت جامع AMIR STORE</h1>
+        <p class="text-xs text-slate-300 mt-1">مدیریت محصولات، موجودی انبار، سفارش‌ها و تنظیمات زنده فروشگاه</p>
+      </div>
+      <button onclick="switchView('store')" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
+        👁️ بازگشت به ویترین فروشگاه
+      </button>
+    </div>
+
+    <!-- Admin Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <div class="text-xs text-slate-500 font-bold">تعداد کل محصولات</div>
+        <div id="stat-products" class="text-2xl font-black text-slate-900 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <div class="text-xs text-slate-500 font-bold">سفارش‌های ثبت‌شده</div>
+        <div id="stat-orders" class="text-2xl font-black text-cyan-600 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <div class="text-xs text-slate-500 font-bold">کالاهای ناموجود</div>
+        <div id="stat-outofstock" class="text-2xl font-black text-rose-500 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200">
+        <div class="text-xs text-slate-500 font-bold">درآمد کل (تومان)</div>
+        <div id="stat-revenue" class="text-xl font-black text-emerald-600 mt-1">0</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Add Product Form -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900 border-b pb-3">➕ افزودن محصول جدید</h2>
+        <form onsubmit="addNewProduct(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">نام محصول</label>
+            <input required id="p-title" type="text" placeholder="مثلاً: گوشی موبایل سامسونگ Galaxy S24" class="w-full border rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold mb-1">دسته‌بندی</label>
+              <select id="p-category" class="w-full border rounded-xl px-3 py-2 text-sm">
+                <option value="موبایل و تبلت">موبایل و تبلت</option>
+                <option value="لپ‌تاپ و کامپیوتر">لپ‌تاپ و کامپیوتر</option>
+                <option value="لوازم جانبی">لوازم جانبی</option>
+                <option value="لوازم خانگی">لوازم خانگی</option>
+                <option value="مد و پوشاک">مد و پوشاک</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">برند</label>
+              <input required id="p-brand" type="text" placeholder="Samsung / Apple" class="w-full border rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold mb-1">قیمت اصلی (تومان)</label>
+              <input required id="p-original" type="number" placeholder="50000000" class="w-full border rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">قیمت فروش (تومان)</label>
+              <input required id="p-price" type="number" placeholder="46500000" class="w-full border rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold mb-1">موجودی انبار</label>
+              <input required id="p-stock" type="number" value="10" class="w-full border rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">آیکون / ایموجی کالا</label>
+              <input id="p-icon" type="text" value="📱" class="w-full border rounded-xl px-3 py-2 text-sm text-center" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm transition">ثبت و انتشار در فروشگاه</button>
+        </form>
+      </div>
+
+      <!-- Product Inventory Table & Site Settings -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900 border-b pb-3">📦 مدیریت موجودی و کالاها</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="p-3">کالا</th>
+                  <th class="p-3">دسته</th>
+                  <th class="p-3">قیمت فروش</th>
+                  <th class="p-3">موجودی</th>
+                  <th class="p-3">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+          <h2 class="text-base font-extrabold text-slate-900 border-b pb-3">🎨 تنظیمات سریع ظاهر سایت</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">متن نوار اطلاع‌رسانی بالای سایت</label>
+              <input id="set-top-banner" type="text" onchange="updateSiteSettings()" class="w-full border rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">تیتر اصلی بنر صفحه اول</label>
+              <input id="set-hero-title" type="text" onchange="updateSiteSettings()" class="w-full border rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-md bg-white h-full flex flex-col justify-between p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-4">
+        <h3 class="font-black text-lg">سبد خرید شما</h3>
+        <button onclick="toggleCart()" class="p-2 rounded-lg bg-slate-100 text-xs font-bold">✕ بستن</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="کد تخفیف (مثلاً AMIR1404)" class="flex-1 border rounded-xl px-3 py-2 text-xs" />
+          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">اعمال</button>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold">
+          <span>مبلغ قابل پرداخت:</span>
+          <span id="cart-total" class="text-cyan-600">0 تومان</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm transition">تایید و ثبت سفارش آزمایشی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 mt-16 pt-12 pb-8 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-slate-800 pb-8 text-xs leading-relaxed">
+      <div class="space-y-2">
+        <div class="text-white font-black text-lg">AMIR STORE | امیر استور</div>
+        <p>فروشگاه اینترنتی و مارکت‌پلیس جامع با تضمین اصالت کالا، ارسال سریع به سراسر ایران و پشتیبانی ۲۴ ساعته.</p>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2">خدمات مشتریان</div>
+        <ul class="space-y-1.5">
+          <li>پاسخ به پرسش‌های متداول</li>
+          <li>رویه بازگرداندن کالا</li>
+          <li>شرایط استفاده و حریم خصوصی</li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2">راهنمای خرید</div>
+        <ul class="space-y-1.5">
+          <li>نحوه ثبت سفارش</li>
+          <li>رویه ارسال سفارش</li>
+          <li>شیوه‌های پرداخت امن</li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2">اطلاعات تماس</div>
+        <p>تهران، منطقه زمانی Asia/Tehran</p>
+        <p class="mt-1 text-cyan-400 font-bold">پشتیبانی: ۰۲۱-۰۰۰۰۰۰۰۰</p>
+      </div>
+    </div>
+    <div class="text-center text-[11px] text-slate-500 pt-6">تمامی حقوق برای مارکت‌پلیس AMIR STORE (امیر استور) محفوظ است.</div>
+  </footer>
+
+  <script>
+    const categories = [
+      { name: 'موبایل و تبلت', icon: '📱' },
+      { name: 'لپ‌تاپ و کامپیوتر', icon: '💻' },
+      { name: 'لوازم جانبی', icon: '🎧' },
+      { name: 'صوتی و تصویری', icon: '📺' },
+      { name: 'لوازم خانگی', icon: '🏠' },
+      { name: 'مد و پوشاک', icon: '👕' },
+      { name: 'ورزش و سفر', icon: '🎒' },
+      { name: 'کتاب و تحریر', icon: '📚' }
+    ];
+
+    let products = [
+      { id: 1, title: 'گوشی موبایل اپل iPhone 15 Pro ظرفیت 256 گیگابایت', category: 'موبایل و تبلت', brand: 'Apple', originalPrice: 78000000, price: 73500000, stock: 6, icon: '📱', incredible: true },
+      { id: 2, title: 'لپ‌تاپ ایسوس ROG Strix G16 پردازنده Core i7', category: 'لپ‌تاپ و کامپیوتر', brand: 'ASUS', originalPrice: 69000000, price: 64200000, stock: 4, icon: '💻', incredible: true },
+      { id: 3, title: 'هدفون بی‌سیم سونی مدل WH-1000XM5', category: 'لوازم جانبی', brand: 'Sony', originalPrice: 18500000, price: 16400000, stock: 12, icon: '🎧', incredible: false },
+      { id: 4, title: 'ساعت هوشمند سامسونگ Galaxy Watch 6 Classic', category: 'لوازم جانبی', brand: 'Samsung', originalPrice: 14200000, price: 12800000, stock: 9, icon: '⌚', incredible: true },
+      { id: 5, title: 'اسپرسوساز دلونگی مدل Dedica EC685', category: 'لوازم خانگی', brand: 'DeLonghi', originalPrice: 13500000, price: 11900000, stock: 5, icon: '☕', incredible: false },
+      { id: 6, title: 'کنسول بازی سونی PlayStation 5 Slim', category: 'صوتی و تصویری', brand: 'Sony', originalPrice: 34000000, price: 31800000, stock: 0, icon: '🎮', incredible: false }
+    ];
+
+    let selectedCategory = 'ALL';
+    let cart = [];
+    let discountMultiplier = 1;
+    let orders = [];
+
+    function formatPrice(num) {
+      return Number(num).toLocaleString('fa-IR') + ' تومان';
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = categories.map(c => `
+        <button onclick="filterCategory('${c.name}')" class="p-3 rounded-2xl border ${selectedCategory === c.name ? 'border-cyan-500 bg-cyan-50' : 'border-slate-200 bg-white hover:border-cyan-300'} flex flex-col items-center gap-2 transition">
+          <span class="text-2xl">${c.icon}</span>
+          <span class="text-xs font-bold text-slate-800">${c.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const sort = document.getElementById('sort-select').value;
+      const onlyAvailable = document.getElementById('only-available').checked;
+
+      let list = [...products];
+      if (selectedCategory !== 'ALL') list = list.filter(p => p.category === selectedCategory);
+      if (onlyAvailable) list = list.filter(p => p.stock > 0);
+
+      if (sort === 'cheapest') list.sort((a, b) => a.price - b.price);
+      if (sort === 'expensive') list.sort((a, b) => b.price - a.price);
+      if (sort === 'discount') list.sort((a, b) => ((b.originalPrice - b.price) / b.originalPrice) - ((a.originalPrice - a.price) / a.originalPrice));
+
+      grid.innerHTML = list.map(p => {
+        const discount = p.originalPrice > p.price ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">${p.brand}</span>
+                ${p.incredible ? '<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 font-extrabold">پیشنهاد شگفت‌انگیز</span>' : ''}
+              </div>
+              <div class="h-32 rounded-xl bg-slate-50 flex items-center justify-center text-5xl mb-3">${p.icon}</div>
+              <h3 class="font-bold text-sm text-slate-900 line-clamp-2 leading-snug">${p.title}</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between">
+                ${discount > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-rose-500 text-white text-xs font-black">${discount}%</span>` : '<span></span>'}
+                <div class="text-left">
+                  ${discount > 0 ? `<div class="text-[11px] text-slate-400 line-through">${Number(p.originalPrice).toLocaleString('fa-IR')}</div>` : ''}
+                  <div class="text-sm font-black text-slate-900">${formatPrice(p.price)}</div>
+                </div>
+              </div>
+              ${p.stock > 0
+                ? `<button onclick="addToCart(${p.id})" class="w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition">افزودن به سبد خرید (${p.stock} عدد)</button>`
+                : `<button disabled class="w-full py-2 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed">ناموجود در انبار</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleSearch(q) {
+      const box = document.getElementById('search-results');
+      if (!q.trim()) { box.classList.add('hidden'); return; }
+      const matches = products.filter(p => p.title.includes(q) || p.brand.toLowerCase().includes(q.toLowerCase()) || p.category.includes(q));
+      box.classList.remove('hidden');
+      box.innerHTML = matches.length
+        ? matches.map(m => `<div onclick="addToCart(${m.id}); document.getElementById('search-results').classList.add('hidden')" class="p-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between border-b text-xs"><span class="font-bold">${m.icon} ${m.title}</span><span class="text-cyan-600 font-black">${formatPrice(m.price)}</span></div>`).join('')
+        : '<div class="p-3 text-xs text-slate-500 text-center">موردی یافت نشد</div>';
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return;
+      const item = cart.find(c => c.id === id);
+      if (item) {
+        if (item.qty < prod.stock) item.qty++;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-badge').innerText = cart.reduce((s, i) => s + i.qty, 0);
+      const container = document.getElementById('cart-items');
+      container.innerHTML = cart.length
+        ? cart.map(i => `
+          <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl text-xs">
+            <div>
+              <div class="font-bold">${i.title}</div>
+              <div class="text-cyan-600 font-bold mt-1">${formatPrice(i.price)} × ${i.qty}</div>
+            </div>
+            <button onclick="removeFromCart(${i.id})" class="text-rose-500 font-bold px-2">حذف</button>
+          </div>
+        `).join('')
+        : '<div class="text-center text-xs text-slate-400 py-10">سبد خرید شما خالی است</div>';
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-total').innerText = formatPrice(Math.round(subtotal * discountMultiplier));
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (code === 'AMIR1404') {
+        discountMultiplier = 0.9;
+        alert('کد تخفیف ۱۰٪ امیر استور اعمال شد!');
+      } else {
+        discountMultiplier = 1;
+        alert('کد تخفیف نامعتبر است.');
+      }
+      updateCartUI();
+    }
+
+    function checkoutOrder() {
+      if (!cart.length) return alert('سبد خرید خالی است!');
+      const total = Math.round(cart.reduce((s, i) => s + i.price * i.qty, 0) * discountMultiplier);
+      orders.push({ id: 'AMS-' + Math.floor(100000 + Math.random() * 900000), total });
+      cart.forEach(c => {
+        const p = products.find(x => x.id === c.id);
+        if (p) p.stock = Math.max(0, p.stock - c.qty);
+      });
+      cart = [];
+      discountMultiplier = 1;
+      updateCartUI();
+      renderProducts();
+      renderAdmin();
+      toggleCart();
+      alert('سفارش آزمایشی با موفقیت ثبت شد و موجودی انبار به‌روزرسانی گردید.');
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function switchView(view) {
+      document.getElementById('store-view').classList.toggle('hidden', view !== 'store');
+      document.getElementById('admin-view').classList.toggle('hidden', view !== 'admin');
+      if (view === 'admin') renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById('stat-products').innerText = products.length;
+      document.getElementById('stat-orders').innerText = orders.length;
+      document.getElementById('stat-outofstock').innerText = products.filter(p => p.stock === 0).length;
+      document.getElementById('stat-revenue').innerText = orders.reduce((s, o) => s + o.total, 0).toLocaleString('fa-IR');
+
+      document.getElementById('set-top-banner').value = document.getElementById('top-banner-text').innerText;
+      document.getElementById('set-hero-title').value = document.getElementById('hero-title').innerText;
+
+      const tbody = document.getElementById('admin-products-table');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td class="p-3 font-bold">${p.icon} ${p.title}</td>
+          <td class="p-3">${p.category}</td>
+          <td class="p-3 font-bold text-cyan-700">${formatPrice(p.price)}</td>
+          <td class="p-3">${p.stock} عدد</td>
+          <td class="p-3 flex gap-2">
+            <button onclick="restockProduct(${p.id})" class="px-2 py-1 rounded bg-emerald-100 text-emerald-700 font-bold">+۵ موجودی</button>
+            <button onclick="deleteProduct(${p.id})" class="px-2 py-1 rounded bg-rose-100 text-rose-700 font-bold">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        title: document.getElementById('p-title').value,
+        category: document.getElementById('p-category').value,
+        brand: document.getElementById('p-brand').value,
+        originalPrice: Number(document.getElementById('p-original').value),
+        price: Number(document.getElementById('p-price').value),
+        stock: Number(document.getElementById('p-stock').value),
+        icon: document.getElementById('p-icon').value || '📦',
+        incredible: true
+      });
+      e.target.reset();
+      renderProducts();
+      renderAdmin();
+      alert('محصول جدید با موفقیت به ویترین امیر استور اضافه شد!');
+    }
+
+    function restockProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (p) p.stock += 5;
+      renderProducts();
+      renderAdmin();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(x => x.id !== id);
+      renderProducts();
+      renderAdmin();
+    }
+
+    function updateSiteSettings() {
+      document.getElementById('top-banner-text').innerText = document.getElementById('set-top-banner').value;
+      document.getElementById('hero-title').innerText = document.getElementById('set-hero-title').value;
+    }
+
+    // Countdown Timer
+    let seconds = 5 * 3600 - 1;
+    setInterval(() => {
+      if (seconds > 0) seconds--;
+      const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('countdown').innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>

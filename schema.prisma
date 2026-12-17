@@ -1,0 +1,307 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  SUPER_ADMIN
+  CONTENT_MANAGER
+  ORDER_MANAGER
+  FINANCE_MANAGER
+}
+
+model User {
+  id            String    @id @default(uuid())
+  phone         String    @unique
+  email         String?   @unique
+  passwordHash  String?
+  firstName     String?
+  lastName      String?
+  nationalCode  String?
+  role          UserRole  @default(CUSTOMER)
+  isVerified    Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  walletBalance BigInt    @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  addresses     Address[]
+  orders        Order[]
+  reviews       Review[]
+  questions     ProductQuestion[]
+  wishlist      WishlistItem[]
+  cart          Cart?
+  auditLogs     AdminAuditLog[]
+}
+
+model Address {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  province       String
+  city           String
+  postalCode     String
+  fullAddress    String
+  recipientName  String
+  recipientPhone String
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  orders         Order[]
+}
+
+model Category {
+  id          String     @id @default(uuid())
+  name        String
+  slug        String     @unique
+  icon        String?
+  image       String?
+  parentId    String?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryTree")
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+
+  products    Product[]
+}
+
+model Brand {
+  id          String    @id @default(uuid())
+  name        String
+  englishName String?
+  slug        String    @unique
+  logo        String?
+  isFeatured  Boolean   @default(false)
+
+  products    Product[]
+}
+
+model Product {
+  id               String           @id @default(uuid())
+  sku              String           @unique
+  title            String
+  englishTitle     String?
+  slug             String           @unique
+  shortDescription String?
+  description      String?          @db.Text
+  categoryId       String
+  category         Category         @relation(fields: [categoryId], references: [id])
+  brandId          String?
+  brand            Brand?           @relation(fields: [brandId], references: [id])
+  ratingAvg        Float            @default(0)
+  ratingCount      Int              @default(0)
+  salesCount       Int              @default(0)
+  viewCount        Int              @default(0)
+  isActive         Boolean          @default(true)
+  isFeatured       Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  images           ProductImage[]
+  variants         ProductVariant[]
+  specs            ProductSpec[]
+  reviews          Review[]
+  questions        ProductQuestion[]
+  wishlistItems    WishlistItem[]
+}
+
+model ProductImage {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  isPrimary Boolean @default(false)
+  sortOrder Int     @default(0)
+}
+
+model ProductVariant {
+  id                String    @id @default(uuid())
+  productId         String
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantSku        String    @unique
+  colorName         String?
+  colorHex          String?
+  size              String?
+  warranty          String?
+  originalPrice     BigInt
+  sellingPrice      BigInt
+  discountPercent   Int       @default(0)
+  isIncredibleOffer Boolean   @default(false)
+  offerEndsAt       DateTime?
+  stock             Int       @default(0)
+  reservedStock     Int       @default(0)
+  isActive          Boolean   @default(true)
+
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+}
+
+model ProductSpec {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  groupName String  @default("مشخصات کلی")
+  key       String
+  value     String
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String?    @unique
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String?    @unique
+  updatedAt DateTime   @updatedAt
+
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String         @id @default(uuid())
+  cartId    String
+  cart      Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  quantity  Int            @default(1)
+  addedAt   DateTime       @default(now())
+
+  @@unique([cartId, variantId])
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURN_REQUESTED
+  RETURNED
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  orderNumber    String      @unique
+  userId         String
+  user           User        @relation(fields: [userId], references: [id])
+  addressId      String
+  address        Address     @relation(fields: [addressId], references: [id])
+  status         OrderStatus @default(PENDING_PAYMENT)
+  subtotalAmount BigInt
+  discountAmount BigInt      @default(0)
+  shippingCost   BigInt      @default(0)
+  payableAmount  BigInt
+  couponId       String?
+  coupon         Coupon?     @relation(fields: [couponId], references: [id])
+  shippingMethod String
+  trackingCode   String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  items          OrderItem[]
+  payments       PaymentTransaction[]
+}
+
+model OrderItem {
+  id           String         @id @default(uuid())
+  orderId      String
+  order        Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId    String
+  variant      ProductVariant @relation(fields: [variantId], references: [id])
+  productTitle String
+  variantInfo  String?
+  unitPrice    BigInt
+  quantity     Int
+  totalPrice   BigInt
+}
+
+enum PaymentStatus {
+  INITIATED
+  VERIFIED
+  FAILED
+  REFUNDED
+}
+
+model PaymentTransaction {
+  id          String        @id @default(uuid())
+  orderId     String
+  order       Order         @relation(fields: [orderId], references: [id])
+  gateway     String
+  authority   String        @unique
+  refId       String?       @unique
+  cardPan     String?
+  amount      BigInt
+  status      PaymentStatus @default(INITIATED)
+  createdAt   DateTime      @default(now())
+  verifiedAt  DateTime?
+}
+
+model Coupon {
+  id             String   @id @default(uuid())
+  code           String   @unique
+  discountType   String
+  discountValue  BigInt
+  maxDiscount    BigInt?
+  minOrderAmount BigInt   @default(0)
+  usageLimit     Int?
+  usedCount      Int      @default(0)
+  expiresAt      DateTime
+  isActive       Boolean  @default(true)
+
+  orders         Order[]
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  rating     Int
+  title      String?
+  comment    String   @db.Text
+  isBuyer    Boolean  @default(false)
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model ProductQuestion {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  question   String
+  answer     String?
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model WishlistItem {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, productId])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid())
+  adminId    String
+  admin      User     @relation(fields: [adminId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  details    Json?
+  createdAt  DateTime @default(now())
+}
